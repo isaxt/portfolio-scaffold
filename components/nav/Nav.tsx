@@ -10,7 +10,7 @@ import { CommandPalette } from "./CommandPalette";
 
 const LINKS = [
   { href: "/projects", label: "Work" },
-  { href: "/art", label: "Art" },
+  { href: "/play", label: "Play" },
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
   { href: "/ai", label: "AI" },

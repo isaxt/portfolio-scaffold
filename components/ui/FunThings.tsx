@@ -10,9 +10,7 @@ type FunGroup = {
 };
 
 // Each group renders as its own horizontal strip with a small title/credit
-// line above it — good fit for a set of photos from one event or piece,
-// as opposed to a single unrelated snapshot (which can just be a
-// one-image group with no credit).
+// line above it. Add a new event by adding a group here.
 const GROUPS: FunGroup[] = [
   {
     id: "dream-machine",

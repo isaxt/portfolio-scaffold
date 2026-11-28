@@ -25,8 +25,9 @@ export default function DesignSystem() {
           Design system
         </h1>
         <p className="mt-4 max-w-prose text-body-lg text-ink-60">
-          This site's own token system, shown live — the same values that
-          power every component on the page. Source: tailwind.config.ts.
+          The tokens behind this site, rendered live. Every swatch and type
+          size below comes from the same tailwind.config.ts the components
+          use.
         </p>
       </Section>
 
@@ -58,10 +59,10 @@ export default function DesignSystem() {
           Motion tokens live in{" "}
           <code className="font-mono text-caption text-signal">
             components/motion/tokens.ts
-          </code>{" "}
-          — a signature easing curve for entrances, a symmetric curve for
-          state toggles, and named durations tied to purpose rather than
-          milliseconds picked by feel.
+          </code>
+          . There&rsquo;s one easing curve for entrances and a symmetric one
+          for state toggles, and every duration is named for what it&rsquo;s
+          for instead of picked by feel.
         </p>
       </Section>
     </div>

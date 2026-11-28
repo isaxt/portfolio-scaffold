@@ -53,6 +53,19 @@ export default async function ProjectCaseStudy({
     );
   }
 
+  const metaValue = (label: string) => cs.meta.find((m) => m.label === label)?.value;
+  const split = (v?: string) => (v ? v.split(/,\s*/) : []);
+  const core = ["Role", "Year", "Tools"];
+  const headerFields = [
+    { label: "Role", lines: split(metaValue("Role")) },
+    { label: "Timeline", lines: metaValue("Year") ? [metaValue("Year") as string] : [] },
+    { label: "Team", lines: cs.team ?? [] },
+    { label: "Tools", lines: split(metaValue("Tools")) },
+    ...cs.meta
+      .filter((m) => !core.includes(m.label))
+      .map((m) => ({ label: m.label, lines: [m.value] })),
+  ].filter((f) => f.lines.length > 0);
+
   return (
     <article className="pt-40">
       {/* Header */}
@@ -63,16 +76,23 @@ export default async function ProjectCaseStudy({
         </h1>
         <p className="mt-6 max-w-prose text-body-lg text-prose">{cs.tagline}</p>
 
-        <div className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
-          {cs.meta.map((m) => (
+        {/* Role / Timeline / Team / Tools, then any extra meta (Type, Partner, Course...) */}
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 md:grid-cols-4">
+          {headerFields.map((m) => (
             <div key={m.label}>
-              <p className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
+              <dt className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
                 {m.label}
-              </p>
-              <p className="mt-1.5 text-body">{m.value}</p>
+              </dt>
+              <dd className="mt-1.5 text-body">
+                {m.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </Section>
 
       {/* Hero media */}

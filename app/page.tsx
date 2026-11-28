@@ -3,8 +3,8 @@ import { Section } from "@/components/layout/Section";
 import { PortraitOrbit } from "@/components/hero/PortraitOrbit";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { projectCategories } from "@/lib/data/projects";
 import { FunThings } from "@/components/ui/FunThings";
+import { projectCategories } from "@/lib/data/projects";
 
 export default function Home() {
   return (
@@ -12,14 +12,15 @@ export default function Home() {
       <section className="relative flex min-h-[92vh] items-center pt-32">
         <Container className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="label-caps mb-6">Frontend Designer — HCI Researcher</p>
+            <p className="label-caps mb-6">Frontend designer &amp; HCI researcher</p>
             <h1 className="font-display italic text-display-xl text-signal">
               Hi, I&rsquo;m Isa!
             </h1>
-            <p className="mt-6 max-w-prose text-body-lg text-ink-60">
-              I&rsquo;m a designer crafting thoughtful, digital experiences —
-              working across product design, HCI research, and AI/ML x
-              design systems.
+            <p className="mt-6 max-w-xl font-display text-display-sm text-ink">
+              I <em className="text-signal">design</em> and{" "}
+              <em className="text-signal">build</em> interfaces for the moments
+              when people meet complicated technology: AI, sensors, bodies,
+              screens.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <MagneticButton href="/projects" cursorLabel="Explore">
@@ -44,13 +45,14 @@ export default function Home() {
           eyebrowVariant="category"
           className="border-t border-line"
         >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
             {category.projects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </Section>
       ))}
+
       <Section eyebrow="Fun Things" eyebrowVariant="category" className="border-t border-line">
         <p className="mb-8 max-w-prose text-body text-ink-60">
           Cool projects I&rsquo;ve been a part of!

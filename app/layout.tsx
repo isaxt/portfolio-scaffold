@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Cursor } from "@/components/cursor/Cursor";
 import { Nav } from "@/components/nav/Nav";
+import { Footer } from "@/components/layout/Footer";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -28,7 +29,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Isabella Tedesco — Frontend Designer & HCI Researcher",
+  title: "Isabella Tedesco · Frontend Designer & HCI Researcher",
   description:
     "Frontend designer and HCI researcher working across product design, design systems, and AI/ML interfaces.",
 };
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Cursor />
           <Nav />
           <main>{children}</main>
+          <Footer />
         </SmoothScroll>
       </body>
     </html>
