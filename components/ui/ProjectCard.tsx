@@ -3,14 +3,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import type { Project } from "@/lib/data/projects";
+import type { ProjectCardData } from "@/lib/data/projects";
 
 /**
  * Image well with a gentle hover zoom, and the project's title, one-line hook
- * and "Year · Type" always visible underneath, so the card reads the same on
+ * and "Year · Medium" always visible underneath, so the card reads the same on
  * touch screens as it does with a mouse.
+ *
+ * Takes only the fields it shows (see toCard in projects.ts). Passing the
+ * whole Project would ship every case study to the browser on every page
+ * that lists cards, because this is a client component.
  */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: ProjectCardData }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -42,7 +46,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-4">
           <p className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
-            {project.year} · {project.type}
+            {project.year} · {project.medium}
           </p>
           <h3 className="mt-2 font-display text-[1.625rem] italic leading-tight text-ink transition-colors duration-400 group-hover:text-signal">
             {project.title}

@@ -1,6 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { projectCategories } from "@/lib/data/projects";
+import { projectCategories, toCard } from "@/lib/data/projects";
 
 export default function Projects() {
   return (
@@ -22,7 +22,7 @@ export default function Projects() {
         >
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
             {category.projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} project={toCard(project)} />
             ))}
           </div>
         </Section>

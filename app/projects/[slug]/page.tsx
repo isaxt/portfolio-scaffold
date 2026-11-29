@@ -6,6 +6,11 @@ import { Container } from "@/components/layout/Container";
 import { Tag } from "@/components/ui/Tag";
 import { projects } from "@/lib/data/projects";
 
+// Every video in /public/projects has a frame grab next to it named
+// <video>-poster.jpg. Add one when you add a video, e.g.:
+//   ffmpeg -ss 1 -i clip.mp4 -frames:v 1 -q:v 4 clip-poster.jpg
+const posterFor = (src: string) => src.replace(/\.mp4$/, "-poster.jpg");
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -105,7 +110,7 @@ export default async function ProjectCaseStudy({
               muted
               loop
               playsInline
-              poster={cs.hero.poster}
+              poster={cs.hero.poster ?? posterFor(cs.hero.src)}
               className="w-full"
             >
               <source src={cs.hero.src} type="video/mp4" />
@@ -200,7 +205,14 @@ export default async function ProjectCaseStudy({
                 }`}
               >
                 {img.type === "video" ? (
-                  <video controls playsInline className="h-full w-full object-contain">
+                  // preload="none": nothing downloads until someone presses play
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={posterFor(img.src)}
+                    className="h-full w-full object-contain"
+                  >
                     <source src={img.src} type="video/mp4" />
                   </video>
                 ) : (

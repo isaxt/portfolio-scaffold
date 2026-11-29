@@ -1,7 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { SystemGraph } from "@/components/hero/SystemGraph";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { projects } from "@/lib/data/projects";
+import { projects, toCard } from "@/lib/data/projects";
 
 const THEMES = [
   "Human–AI collaboration",
@@ -53,7 +53,7 @@ export default function AI() {
       <Section eyebrow="Projects with AI inside" className="border-t border-line">
         <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
           {related.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard key={project.slug} project={toCard(project)} />
           ))}
         </div>
       </Section>

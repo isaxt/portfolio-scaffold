@@ -21,21 +21,13 @@ export type CaseStudy = {
   links?: { label: string; url: string }[];
 };
 
-export type ProjectType =
-  | "Hackathon"
-  | "School"
-  | "Collaboration"
-  | "Design Challenge"
-  | "Personal"
-  | "Client";
-
 export type Project = {
   slug: string;
   title: string;
   category: string;
   role: string; // subtitle shown on the case-study header
-  year: string; // shown on the card as "Year · Type"
-  type: ProjectType;
+  year: string; // shown on the card as "Year · Medium"
+  medium: string; // e.g. "Web", "Installation", "Print"
   hook: string; // one line shown under the card image
   tags: string[];
   cardImage?: string; // thumbnail for ProjectCard, falls back to placeholder if absent
@@ -60,7 +52,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Digital Product Design",
         role: "UX Design — Web",
         year: "2025",
-        type: "Hackathon",
+        medium: "VR",
         hook: "VR worlds that change when your attention drifts, read through EEG.",
         tags: ["UX Design", "Web"],
         cardImage: "/projects/dreamee/dreamee_logo.jpg",
@@ -72,7 +64,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "VR Interface Design, EEG Integration, UX" },
             { label: "Tools", value: "Unity, Meta Quest 3, BrainBit SDK, FastAPI" },
-            { label: "Type", value: "VR + Brain-Computer Interface" },
+            { label: "Medium", value: "VR + Brain-Computer Interface" },
           ],
           hero: { type: "image", src: "/projects/dreamee/dreamee_logo.jpg" },
           sections: [
@@ -131,7 +123,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Digital Product Design",
         role: "Assistive Interaction — XR & AI",
         year: "2025",
-        type: "Hackathon",
+        medium: "XR",
         hook: "Body language made visible in a headset, for people who communicate without words.",
         tags: ["XR", "AI", "Assistive Tech"],
         cardImage: "/projects/unsubtle/unsubtle.png",
@@ -142,7 +134,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "XR Interface Design, Interaction Design, User Research" },
             { label: "Tools", value: "Unity, Meta Quest 3, FastAPI, Computer Vision" },
-            { label: "Type", value: "XR + Assistive Technology" },
+            { label: "Medium", value: "XR + Assistive Technology" },
           ],
           hero: { type: "image", src: "/projects/unsubtle/unsubtle.png" },
           sections: [
@@ -194,7 +186,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Digital Product Design",
         role: "Modular Drug Delivery — Wearable Care System Design",
         year: "2025",
-        type: "Design Challenge",
+        medium: "Wearable + app",
         hook: "A modular drug-delivery wearable shaped by interviews with chronic-care patients.",
         tags: ["Wearable", "Healthcare", "Systems Design"],
         cardImage: "/projects/atlas/atlas.png",
@@ -205,7 +197,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Product Design, UX Research, System Design" },
             { label: "Tools", value: "Figma, Blender, Physical Prototyping" },
-            { label: "Type", value: "Wearable Medical Device + Digital Companion" },
+            { label: "Medium", value: "Wearable Medical Device + Digital Companion" },
             { label: "Partner", value: "Sanofi Design Challenge" },
           ],
           hero: { type: "video", src: "/projects/atlas/atlas_demo.mp4", poster: "/projects/atlas/atlas.png" },
@@ -265,7 +257,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Digital Product Design",
         role: "Embodied AI — Curiosity as Interface",
         year: "2026",
-        type: "Hackathon",
+        medium: "Wearable AI",
         hook: "A clip-on camera that asks you questions instead of answering them.",
         tags: ["Embodied AI", "Interaction Design"],
         cardImage: "/projects/curiosity-agent/curiousity.png",
@@ -277,7 +269,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2026" },
             { label: "Role", value: "IoT Design, Prompt Engineering, Dashboard UX" },
             { label: "Tools", value: "ESP32-CAM, Raspberry Pi, Claude API, E-Ink Display" },
-            { label: "Type", value: "Hardware Hackathon — HARD MODE: Hardware × AI" },
+            { label: "Medium", value: "Hardware Hackathon — HARD MODE: Hardware × AI" },
           ],
           hero: { type: "image", src: "/projects/curiosity-agent/curiousity.png" },
           sections: [
@@ -352,7 +344,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Digital Product Design",
         role: "AI DJ — Generative Audio-Visuals",
         year: "2025",
-        type: "Hackathon",
+        medium: "Web app",
         hook: "Say a mood out loud and get a track, plus visuals that move with it.",
         tags: ["AI", "Generative", "Audio-Visual"],
         cardImage: "/projects/synthra/synthra.jpg",
@@ -363,7 +355,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Frontend & Logo Design, Visual Aesthetics" },
             { label: "Tools", value: "Suno API, OpenAI, Hydra, Flask" },
-            { label: "Type", value: "Hackathon — HackMIT" },
+            { label: "Medium", value: "Hackathon — HackMIT" },
           ],
           hero: { type: "image", src: "/projects/synthra/synthra.jpg" },
           sections: [
@@ -423,7 +415,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Speculative Web — Experimental Interfaces for Post-AI Creativity",
         year: "2026",
-        type: "Collaboration",
+        medium: "Web",
         hook: "A slow, deliberate website about what creative work means once AI can fake it.",
         tags: ["Speculative Web", "AI"],
         cardImage: "/projects/post-agi-lab/adobeLab.jpg",
@@ -435,7 +427,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Role", value: "Designer, Researcher, Author" },
             { label: "Collaborator", value: "Adobe" },
             { label: "Tools", value: "HTML, CSS, JavaScript, GitHub Pages" },
-            { label: "Type", value: "Speculative Web / Critical Design" },
+            { label: "Medium", value: "Speculative Web / Critical Design" },
           ],
           hero: { type: "image", src: "/projects/post-agi-lab/adobeLab.jpg" },
           sections: [
@@ -509,7 +501,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Speculative Web — Critical Media Theory & Queer Technology Studies",
         year: "2026",
-        type: "School",
+        medium: "Web",
         hook: "A website built to glitch on purpose, about the politics of seamless interfaces.",
         tags: ["Speculative Web", "Media Theory", "Queer Theory"],
         cardImage: "/projects/computational-fluidity/comp_fluid.jpg",
@@ -520,9 +512,8 @@ export const projectCategories: ProjectCategory[] = [
           meta: [
             { label: "Year", value: "2026" },
             { label: "Role", value: "Designer, Researcher, Author" },
-            { label: "Course", value: "NMDS 5006: Media Theory" },
             { label: "Tools", value: "HTML, CSS, JavaScript, GitHub Pages" },
-            { label: "Type", value: "Speculative Web / Critical Design" },
+            { label: "Medium", value: "Speculative Web / Critical Design" },
           ],
           hero: { type: "image", src: "/projects/computational-fluidity/comp_fluid.jpg" },
           sections: [
@@ -590,7 +581,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Interface Design — Material Culture",
         year: "2025",
-        type: "School",
+        medium: "Web",
         hook: "A fake Windows desktop holding field notes on smoke breaks outside Midtown banks.",
         tags: ["Interface Design", "Material Culture"],
         cardImage: "/projects/finance-cigarette-culture/finance.jpg",
@@ -602,7 +593,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Designer, Researcher, Author" },
             { label: "Tools", value: "HTML, CSS, JavaScript, GitHub Pages" },
-            { label: "Type", value: "Critical Web Design / Field Research" },
+            { label: "Medium", value: "Critical Web Design / Field Research" },
           ],
           hero: { type: "image", src: "/projects/finance-cigarette-culture/finance.jpg" },
           sections: [
@@ -666,7 +657,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Speculative Web — Ritualized Technology",
         year: "2025",
-        type: "School",
+        medium: "Web",
         hook: "A labyrinth of a website where AI and biotech turn into religion.",
         tags: ["Speculative Web", "Ritual"],
         cardImage: "/projects/techne-theos/techne_web.jpg",
@@ -678,7 +669,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Designer, Researcher, Author" },
             { label: "Tools", value: "HTML, CSS, JavaScript, GitHub Pages" },
-            { label: "Type", value: "Speculative Web Design / Worldbuilding" },
+            { label: "Medium", value: "Speculative Web Design / Worldbuilding" },
           ],
           hero: { type: "image", src: "/projects/techne-theos/techne_web.jpg" },
           sections: [
@@ -738,7 +729,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Dynamic Web — Environmental Documentation",
         year: "2025",
-        type: "Personal",
+        medium: "Web · React",
         hook: "New York skies sorted by time of day, in a small React site.",
         tags: ["Dynamic Web", "Documentation"],
         cardImage: "/projects/overcast/overcast.jpg",
@@ -750,7 +741,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Designer, Developer, Photographer" },
             { label: "Tools", value: "React, Vite, HTML, CSS, JavaScript" },
-            { label: "Type", value: "Personal Web Project / Photo Archive" },
+            { label: "Medium", value: "Personal Web Project / Photo Archive" },
           ],
           hero: { type: "image", src: "/projects/overcast/overcast.jpg" },
           sections: [
@@ -808,7 +799,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Archive Interface — Graphic Culture",
         year: "2025",
-        type: "Personal",
+        medium: "Web",
         hook: "An open archive of street posters that anyone can add to.",
         tags: ["Archive", "Graphic Culture"],
         cardImage: "/projects/paste-poster-archive/poster_archive.jpg",
@@ -820,7 +811,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Designer, Developer, Archivist" },
             { label: "Tools", value: "HTML, CSS, JavaScript, GitHub Pages" },
-            { label: "Type", value: "Archive Interface / Community Collection" },
+            { label: "Medium", value: "Archive Interface / Community Collection" },
           ],
           hero: { type: "image", src: "/projects/paste-poster-archive/poster_archive.jpg" },
           sections: [
@@ -888,7 +879,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Book Design",
         role: "Book Design — Web History in Print",
         year: "2025",
-        type: "School",
+        medium: "Print",
         hook: "A fold-out book that scrolls like the early web, source code printed on the back.",
         tags: ["Book Design", "Archive"],
         cardImage: "/projects/web-archeology/cover.jpg",
@@ -900,7 +891,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Book Design, Editorial Design, Research" },
             { label: "Tools", value: "InDesign, Illustrator, Wayback Machine" },
-            { label: "Type", value: "Book Design — Print" },
+            { label: "Medium", value: "Book Design — Print" },
           ],
           hero: {
             type: "video",
@@ -962,7 +953,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Book Design",
         role: "Book Design — Archival Work",
         year: "2025",
-        type: "School",
+        medium: "Print",
         hook: "One book, two sides: physics from the archive and physics as it feels.",
         tags: ["Book Design"],
         cardImage: "/projects/physics-book/cover.jpg",
@@ -974,7 +965,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Book Design, Editorial Design, Writing" },
             { label: "Tools", value: "InDesign, Illustrator, Photography" },
-            { label: "Type", value: "Book Design — Personal Archive" },
+            { label: "Medium", value: "Book Design — Personal Archive" },
           ],
           hero: {
             type: "video",
@@ -1040,7 +1031,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Book Design",
         role: "Book Design — AI Archive",
         year: "2025",
-        type: "School",
+        medium: "Artist's book",
         hook: "A hand-bound book about AI hype, with a hackathon swag bag for a cover.",
         tags: ["Book Design", "AI"],
         cardImage: "/projects/anti-ai-manifesto/cover.jpg",
@@ -1052,7 +1043,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Book Design — Artist's Book" },
             { label: "Tools", value: "InDesign, Illustrator, Research" },
-            { label: "Type", value: "Book Design — Artist's Book" },
+            { label: "Medium", value: "Book Design — Artist's Book" },
           ],
           hero: {
             type: "video",
@@ -1117,7 +1108,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Installations & Interactive Media",
         role: "Physical Installation — Sensor-Based",
         year: "2026",
-        type: "School",
+        medium: "Installation",
         hook: "Knitted textiles you touch to make poems glitch, unravel, and speak.",
         tags: ["Installation", "Sensors"],
         cardImage: "/projects/textile-touch/textileTouch.jpg",
@@ -1129,7 +1120,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2026" },
             { label: "Role", value: "Installation Design, Concept, Fabrication" },
             { label: "Tools", value: "Arduino, TouchDesigner, Hand-Knit Textiles" },
-            { label: "Type", value: "Interactive Installation — Physical + Digital" },
+            { label: "Medium", value: "Interactive Installation — Physical + Digital" },
           ],
           hero: { type: "image", src: "/projects/textile-touch/textileTouch.jpg" },
           sections: [
@@ -1202,7 +1193,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Installations & Interactive Media",
         role: "Interactive Installation — Touchdesigner",
         year: "2026",
-        type: "School",
+        medium: "Projection installation",
         hook: "Leftover fabric turned into projection screens you disturb with your hands.",
         tags: ["Touchdesigner", "Installation"],
         cardImage: "/projects/bits-and-pieces/bit_pieces.jpg",
@@ -1214,7 +1205,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2026" },
             { label: "Role", value: "Installation Design, Programming, Fabrication" },
             { label: "Tools", value: "TouchDesigner, MediaPipe, Projection" },
-            { label: "Type", value: "Interactive Installation — Physical + Digital" },
+            { label: "Medium", value: "Interactive Installation — Physical + Digital" },
           ],
           hero: { type: "image", src: "/projects/bits-and-pieces/bit_pieces.jpg" },
           sections: [
@@ -1284,7 +1275,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Installations & Interactive Media",
         role: "Robotic Installation — AI Ethics & Game Theory",
         year: "2026",
-        type: "School",
+        medium: "Robotics installation",
         hook: "Two AI-driven robot arms, each told the other stole its memory.",
         tags: ["Robotics", "AI Ethics"],
         cardImage: "/projects/fighting-robots/fighting_robots.jpg",
@@ -1295,7 +1286,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2026" },
             { label: "Role", value: "Concept, Fabrication, Prompt Engineering" },
             { label: "Tools", value: "Arduino, LLaMA 3.2 Vision, 3D Printing" },
-            { label: "Type", value: "Robotic Installation — Physical + AI" },
+            { label: "Medium", value: "Robotic Installation — Physical + AI" },
           ],
           hero: { type: "image", src: "/projects/fighting-robots/fighting_robots.jpg" },
           sections: [
@@ -1385,7 +1376,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Installations & Interactive Media",
         role: "Soft Sculpture — Arduino & Processing",
         year: "2024",
-        type: "School",
+        medium: "Soft sculpture",
         hook: "A handmade doll with childhood home videos playing in her stomach.",
         tags: ["Arduino", "Processing", "Soft Sculpture"],
         cardImage: "/projects/tender-evidence/objectDystopia.jpg",
@@ -1397,7 +1388,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2024" },
             { label: "Role", value: "Concept, Fabrication, Code" },
             { label: "Tools", value: "Arduino, Processing, Handmade Textile" },
-            { label: "Type", value: "Soft Sculpture — Interactive Installation" },
+            { label: "Medium", value: "Soft Sculpture — Interactive Installation" },
           ],
           hero: { type: "image", src: "/projects/tender-evidence/objectDystopia.jpg" },
           sections: [
@@ -1481,7 +1472,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Installations & Interactive Media",
         role: "Interactive Media — Arduino",
         year: "2025",
-        type: "School",
+        medium: "Interactive media",
         hook: "Pop-up windows you summon until the screen is full of clutter.",
         tags: ["Arduino", "Interactive Media"],
         cardImage: "/projects/internet-maximalism/internet_max.jpg",
@@ -1493,7 +1484,7 @@ export const projectCategories: ProjectCategory[] = [
             { label: "Year", value: "2025" },
             { label: "Role", value: "Concept, Programming, Installation Design" },
             { label: "Tools", value: "Processing, Java, Arduino" },
-            { label: "Type", value: "Interactive Media — Screen-Based" },
+            { label: "Medium", value: "Interactive Media — Screen-Based" },
           ],
           hero: { type: "image", src: "/projects/internet-maximalism/internet_max.jpg" },
           sections: [
@@ -1554,5 +1545,17 @@ export const projectCategories: ProjectCategory[] = [
     ],
   },
 ];
+
+/** The slice of a project a card needs. Keep this small: it's sent to the browser. */
+export type ProjectCardData = Pick<Project, "slug" | "title" | "year" | "medium" | "hook" | "cardImage">;
+
+export const toCard = ({ slug, title, year, medium, hook, cardImage }: Project): ProjectCardData => ({
+  slug,
+  title,
+  year,
+  medium,
+  hook,
+  cardImage,
+});
 
 export const projects: Project[] = projectCategories.flatMap((c) => c.projects);

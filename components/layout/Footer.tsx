@@ -16,7 +16,6 @@ export function Footer() {
     SITE.email && { label: "Email", href: `mailto:${SITE.email}` },
     SITE.linkedin && { label: "LinkedIn", href: SITE.linkedin, external: true },
     SITE.github && { label: "GitHub", href: SITE.github, external: true },
-    SITE.resume && { label: "Resume", href: SITE.resume, external: true },
   ].filter(Boolean) as { label: string; href: string; external?: boolean }[];
 
   return (

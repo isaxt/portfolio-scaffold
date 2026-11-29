@@ -4,7 +4,7 @@ import { PortraitOrbit } from "@/components/hero/PortraitOrbit";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { FunThings } from "@/components/ui/FunThings";
-import { projectCategories } from "@/lib/data/projects";
+import { projectCategories, toCard } from "@/lib/data/projects";
 
 export default function Home() {
   return (
@@ -47,7 +47,7 @@ export default function Home() {
         >
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
             {category.projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} project={toCard(project)} />
             ))}
           </div>
         </Section>

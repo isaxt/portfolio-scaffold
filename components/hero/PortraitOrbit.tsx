@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * "State of my desk": the low-poly portrait with six gadgets around it.
+ * "Current interests": the low-poly portrait with six gadgets around it.
  * Each gadget can be dragged anywhere inside the frame, and shows a short
  * caption tying it back to a project.
  *
@@ -18,6 +18,7 @@ type Gadget = {
   id: string;
   src: string;
   alt: string;
+  interest: string; // tooltip heading
   caption: string;
   angle: number; // starting position around the portrait, in degrees
 };
@@ -27,6 +28,7 @@ const GADGETS: Gadget[] = [
     id: "arduino",
     src: "/photos/arduino.png",
     alt: "Arduino",
+    interest: "Physical computing",
     caption: "Ran the screen inside tender evidence and the touch sensors in my knitted textiles.",
     angle: 0,
   },
@@ -34,6 +36,7 @@ const GADGETS: Gadget[] = [
     id: "ipod",
     src: "/photos/ipod.png",
     alt: "iPod",
+    interest: "Music",
     caption: "Currently on repeat: 6arelyhuman, asteria, kets4eki.",
     angle: 60,
   },
@@ -41,6 +44,7 @@ const GADGETS: Gadget[] = [
     id: "headset",
     src: "/photos/meta_headset.png",
     alt: "Meta Quest headset",
+    interest: "XR",
     caption: "Where Dream.ee and Unsubtle live. Both were built for Quest 3.",
     angle: 120,
   },
@@ -48,6 +52,7 @@ const GADGETS: Gadget[] = [
     id: "mac",
     src: "/photos/old_mac.png",
     alt: "Old Macintosh",
+    interest: "The early web",
     caption: "The hand-coded early web I keep going back to. See web archeology.",
     angle: 180,
   },
@@ -55,6 +60,7 @@ const GADGETS: Gadget[] = [
     id: "projector",
     src: "/photos/projector.png",
     alt: "Projector",
+    interest: "Projection and light",
     caption: "Threw light onto fabric for bits and pieces and the grounding of touch.",
     angle: 240,
   },
@@ -62,6 +68,7 @@ const GADGETS: Gadget[] = [
     id: "gameboy",
     src: "/photos/game_boy.png",
     alt: "Game Boy",
+    interest: "Pixels and small screens",
     caption: "Also the little icon in your browser tab.",
     angle: 300,
   },
@@ -124,7 +131,7 @@ export function PortraitOrbit() {
               <motion.button
                 type="button"
                 data-gadget
-                aria-label={`${g.alt}: ${g.caption}`}
+                aria-label={`${g.interest}: ${g.caption}`}
                 aria-expanded={isOpen}
                 drag
                 dragConstraints={frameRef}
@@ -167,7 +174,7 @@ export function PortraitOrbit() {
                     className={`pointer-events-none absolute top-full mt-2 block w-52 rounded-md border border-line bg-paper/95 px-3 py-2.5 text-left shadow-sm backdrop-blur ${align}`}
                   >
                     <span className="block font-mono text-label uppercase tracking-[0.1em] text-signal">
-                      {g.alt}
+                      {g.interest}
                     </span>
                     <span className="mt-1 block text-caption leading-snug text-ink">
                       {g.caption}
@@ -181,7 +188,7 @@ export function PortraitOrbit() {
       </div>
 
       <p className="mt-6 text-center font-mono text-label uppercase tracking-[0.12em] text-ink-60">
-        State of my desk · drag things around, hover or tap for the story
+        Current interests
       </p>
     </div>
   );
