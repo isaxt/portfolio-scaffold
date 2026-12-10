@@ -11,9 +11,8 @@ import { CommandPalette } from "./CommandPalette";
 const LINKS = [
   { href: "/projects", label: "Work" },
   { href: "/play", label: "Play" },
+  { href: "/research", label: "Research/Writing" },
   { href: "/about", label: "About" },
-  { href: "/research", label: "Research" },
-  { href: "/ai", label: "AI" },
 ];
 
 export function Nav() {
