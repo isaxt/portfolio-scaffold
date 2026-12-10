@@ -6,7 +6,14 @@ export type CaseStudySection = {
 
 export type MetaField = { label: string; value: string };
 
-export type GalleryImage = { src: string; alt: string; full?: boolean; type?: "image" | "video" };
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  full?: boolean;
+  type?: "image" | "video";
+  /** Override the default 4:3 frame, e.g. "16 / 9" for a video or "5 / 2" for a wide strip. */
+  aspect?: string;
+};
 
 export type CaseStudy = {
   tagline: string;
@@ -401,6 +408,193 @@ export const projectCategories: ProjectCategory[] = [
               label: "View on Plume",
               url: "https://plume.hackmit.org/project/pcmyw-pnyzl-xbunk-xvlhb",
             },
+          ],
+        },
+      },
+      {
+        slug: "conditions",
+        title: "Conditions",
+        category: "Digital Product Design",
+        role: "Speculative product: research, UX/UI, brand, campaign",
+        year: "2026",
+        medium: "Speculative app",
+        hook: "A weather-style forecast for an internet that gets rationed at peak hours.",
+        tags: ["UX Research", "UX/UI", "Brand", "Speculative Design"],
+        cardImage: "/projects/conditions/billboard-2.webp",
+        caseStudy: {
+          tagline:
+            "A speculative app that forecasts when your internet will slow down, explains who set the rule behind it, and gives you a way to push back. It borrows the language of a weather report for a future where cities ration connectivity.",
+          team: ["Solo"],
+          meta: [
+            { label: "Year", value: "2026" },
+            { label: "Role", value: "Research, UX/UI, Brand, Campaign" },
+            { label: "Tools", value: "Figma" },
+            { label: "Medium", value: "Speculative product" },
+          ],
+          hero: { type: "video", src: "/projects/conditions/ad-sunset.mp4", poster: "/projects/conditions/ad-sunset-poster.jpg" },
+          sections: [
+            {
+              heading: "",
+              paragraphs: [
+                "Conditions is set in 2050. AI demand has outgrown the power grid, and cities ration the internet during peak hours the way they ration water in a drought. Someone picks the threshold, draws the zones and decides whose connection slows first, but the people living with those choices rarely see any of it.",
+                "I designed Conditions as the forecast for that internet. It tells you when your connection will slow, by how much, and what will keep working. It also shows which agency or provider set the rule, how your zone compares with the one next door, and how to ask for a review when a rule looks unfair.",
+              ],
+              quote: "A storm has no administrator. Connectivity does.",
+            },
+            {
+              heading: "Grounded in what's already happening",
+              paragraphs: [
+                "The premise comes from current events carried forward 25 years. In Georgia, regulators approved a $16.3B build in which 80% of Georgia Power's new 10,000 MW serves data centers. During the 2018 Mendocino Complex fire, Verizon throttled Santa Clara County Fire to 1/200 of its normal speed. Federal 202(c) orders already let grid operators move data centers to backup power when supply runs short.",
+                "Put those together and a city rationing connectivity reads like a believable headline. The research framed the internet as a managed utility, with decisions made by people who can be named.",
+              ],
+            },
+            {
+              heading: "Rules people can see and challenge",
+              paragraphs: [
+                "Today a slowdown arrives as a vague notice, something like \"Level 2, 4 to 9 PM.\" Nothing says what still works or who to ask, so most people find out when a call drops. That sequence runs from notification to disruption to adaptation, and the person on the receiving end has no say in any of it.",
+                "Conditions rearranges it into forecast, explanation and response. You know the window ahead of time, including that calls stay steady while streaming slows. You can see the cause and the agency behind it. Then you can compare zones and ask for a review, with your neighbors' readings attached as evidence.",
+              ],
+            },
+            {
+              heading: "Three people living with the rules",
+              paragraphs: [
+                "I designed around three personas. Amara runs a farm on one unreliable line for equipment, payments and deliveries, and needs to know where and when coverage fails. Marcus works from home while one connection carries calls, homework, streaming and a dozen smart devices, so he needs to see what's using the bandwidth and plan around busy hours. Janelle organizes a block that mixes homes, small businesses, public Wi-Fi and four community groups, and she wants to know whether her block gets slowed before others.",
+              ],
+            },
+            {
+              heading: "A visual language borrowed from weather",
+              paragraphs: [
+                "Color always means a state or a source. Four states, Clear, Busy, Slow and Very slow, run from sky blue to deep red, and each one carries a plain instruction like \"Streaming slows. Calls stay steady.\" Blue is reserved for buttons and purple for neighbors' data, so nothing on screen is decorative.",
+                "Headings use Archivo Bold, which is sturdy like the lettering on a transit sign. Everything else is IBM Plex Sans, chosen because its digits stay readable at small sizes, and times and speeds are most of what the app shows. The icon is a cluster of isobars from a pressure map, set on the dusk gradient because evening is when the slowdowns happen.",
+              ],
+            },
+            {
+              heading: "One evening in Zone 3",
+              paragraphs: [
+                "The main flow follows a single slow evening across twelve moments. It starts with an afternoon alert and a forecast for each saved place, then a radar-style map of where it's slow now and which zones get slowed first. A sources view puts the city, the provider, neighbors and data centers on one timeline.",
+                "From there Janelle sees that Zone 3 gets slowed first and who wrote that rule. She files a review with neighbors' readings attached, gets a partly approved decision with reasons and 14 days to appeal, and the outcome goes into a public record. Neighbors organize a quiet hour so the clinic and the pantry stay fast, Marcus pauses a console update to make room at home, and a light on the router shows the forecast for people who never open the app.",
+              ],
+            },
+            {
+              heading: "Launch campaign",
+              paragraphs: [
+                "The campaign puts Conditions where people already check the weather: billboards against the evening sky, wild posting on street corners, a building mural and the phone in your hand. Two short video spots, one opening this page and one in the gallery below, carry the same weather-report tone.",
+              ],
+            },
+          ],
+          sidebar: [
+            { label: "Year", value: "2026" },
+            { label: "Setting", value: "A speculative 2050" },
+            { label: "Deliverables", value: "App, brand, campaign" },
+            { label: "Tools", value: "Figma" },
+          ],
+          skills: ["UX Research", "UX/UI Design", "Information Design", "Brand Identity", "Speculative Design", "Campaign"],
+          links: [{ label: "View full case study", url: "https://isaxt.github.io/conditions-case-study/" }],
+          gallery: [
+            { src: "/projects/conditions/flow-1.webp", alt: "App screens, first half of the evening: lock-screen alert, the Slow forecast for Janelle's block, the who's-first map, the four sources on one timeline, and who decided", full: true, aspect: "2835 / 1146" },
+            { src: "/projects/conditions/flow-2.webp", alt: "App screens, second half: a review with neighbors' readings attached, the partly approved decision, a neighborhood quiet hour, pausing a console update at home, and the router light", full: true, aspect: "2835 / 1146" },
+            { src: "/projects/conditions/ad-radar.mp4", alt: "Conditions launch spot: radar", type: "video", full: true, aspect: "16 / 9" },
+            { src: "/projects/conditions/phone-mock.webp", alt: "Hands holding a phone showing the Conditions pressure map", full: true },
+            { src: "/projects/conditions/phone-mock-2.webp", alt: "A gloved hand at dusk holding a phone with neighbors' speed readings" },
+            { src: "/projects/conditions/phone-mock-3.webp", alt: "A phone at night showing the home router light screen" },
+            { src: "/projects/conditions/persona-amara.webp", alt: "Rolling fields and a small village at sunset, the setting for the Amara persona" },
+            { src: "/projects/conditions/persona-marcus.webp", alt: "A row of houses on a residential street, the setting for the Marcus persona" },
+            { src: "/projects/conditions/persona-janelle.webp", alt: "Downtown towers along a city street, the setting for the Janelle persona" },
+            { src: "/projects/conditions/evidence-datacenter.webp", alt: "Aerial view of a data center campus beside a small town" },
+            { src: "/projects/conditions/evidence-fire.webp", alt: "Map of the 2018 Mendocino Complex Fire perimeter" },
+            { src: "/projects/conditions/wordmark.png", alt: "Conditions wordmark" },
+            { src: "/projects/conditions/billboard.webp", alt: "Conditions billboard on a blue gradient against the sky" },
+            { src: "/projects/conditions/poster.webp", alt: "Isobar posters wheat-pasted on a street corner" },
+            { src: "/projects/conditions/poster-2.webp", alt: "Building mural: The internet is unpredictable. Your forecast shouldn't be.", full: true },
+          ],
+        },
+      },
+      {
+        slug: "empower",
+        title: "Empower",
+        category: "Digital Product Design",
+        role: "Brand and app redesign (concept)",
+        year: "2026",
+        medium: "Brand + app concept",
+        hook: "A rideshare brand and app redesign where drivers set the rate and keep the whole fare.",
+        tags: ["Product Design", "Brand Identity", "Campaign"],
+        cardImage: "/projects/empower/screens-phones-1600.webp",
+        caseStudy: {
+          tagline:
+            "A self-initiated concept redesign of the brand and app for Empower, a rideshare network where drivers set their own rates and keep 100% of the fare, and riders choose drivers they trust. The goal was to make the identity and the interface say what the mission already promised.",
+          team: ["Solo"],
+          meta: [
+            { label: "Year", value: "2026" },
+            { label: "Role", value: "Brand Strategy, Visual Identity, Campaign Design, Product Design" },
+            { label: "Tools", value: "Figma" },
+            { label: "Medium", value: "Concept: brand identity, campaign and app redesign" },
+          ],
+          hero: { type: "image", src: "/projects/empower/wall-billboard-1600.webp" },
+          sections: [
+            {
+              heading: "",
+              paragraphs: [
+                "Empower already had a mission worth telling: zero commission, driver-set rates and riders who pick who drives them. Real testimonials backed it up, and drivers and riders could explain the value in their own words. The brand and the app hadn't caught up. The website made big promises, and the app's interface didn't visibly deliver on them.",
+                "I treated it as one problem with three surfaces. The messaging needed a single throughline, the visual identity needed to match the ambition of the story, and the app needed to show the promises at the moments people actually use it.",
+              ],
+              quote: "A ride belongs to both people in it.",
+            },
+            {
+              heading: "The concept",
+              paragraphs: [
+                "Everything hangs on three lines: the driver has a voice, the rider has a choice, and the platform makes the connection. Each one maps to something concrete in the product. Drivers set their own rate, riders see individual drivers instead of a faceless match, and the receipt shows exactly what Empower took.",
+              ],
+            },
+            {
+              heading: "Visual identity",
+              paragraphs: [
+                "The palette runs on an indigo-to-berry gradient that's reserved for the brand's own moments, supported by soft periwinkle and fog callouts on a white canvas. Keeping the gradient scarce makes it read as a signature instead of decoration. The logo has two versions with simple rules: the primary mark only on white or light backgrounds, and the white mark only on the gradient or dark backgrounds.",
+                "Type does a lot of the differentiating. Rideshare apps default to a utilitarian tone, so headlines and moments of reassurance use Roboto Serif, which gives the product an editorial voice. Inter handles body copy, labels and numbers, since driver bios and fare breakdowns need to stay legible at small sizes.",
+              ],
+            },
+            {
+              heading: "Redesigning the app",
+              paragraphs: [
+                "On the rider side, home greets you by name and shows your favorite drivers nearby. Choosing a ride means choosing a person: Maria, Jordan and Rae each appear with their own fare, next to a Fair Fare range for the trip. From there you can open a driver's profile, follow them on the way and in the ride, and finish on a ride-complete screen with a tip and a receipt showing Empower took $0.",
+                "The driver side makes the business model visible. A rate card lets drivers set a base fare and see how it affects requests. Each incoming request shows the fare and what the driver keeps, which is the same number, and the weekly earnings view confirms they kept 100% of every fare. I redesigned the full rider journey across ten screens, from welcome to ride credit.",
+              ],
+            },
+            {
+              heading: "Campaign",
+              paragraphs: [
+                "The campaign repeats the same promises at street level. A wall mural pairs two phones with the line \"Ride with someone you trust.\" A London digital billboard says \"Keep 100% of Every Fare,\" and a transit platform ad reads \"A Ride Goes Both Ways.\" Portraits of riders at a roadside, a wet street and a bus stop carry the gradient mark, and window stickers bring it onto the cars themselves.",
+              ],
+            },
+            {
+              heading: "Outcome",
+              paragraphs: [
+                "The redesign centers the people on both sides of the ride. The brand now says the same thing everywhere it appears, and the campaign lines and the interface make the same promise, with the interface backing it up.",
+              ],
+            },
+          ],
+          sidebar: [
+            { label: "Year", value: "2026" },
+            { label: "Type", value: "Self-initiated concept" },
+            { label: "Category", value: "Rideshare" },
+            { label: "Deliverables", value: "Identity, campaign, rider + driver app" },
+            { label: "Tools", value: "Figma" },
+          ],
+          skills: ["Product Design", "Brand Strategy", "Visual Identity", "Typography", "Campaign Design", "Mobile UI"],
+          links: [{ label: "View full case study", url: "https://isaxt.github.io/empower-rebrand/" }],
+          gallery: [
+            { src: "/projects/empower/old-app-1600.webp", alt: "Before: six screens from the original Empower rider app", full: true },
+            { src: "/projects/empower/new-home.webp", alt: "Redesigned rider home: Good evening, Isabella, set in Roboto Serif over a live map" },
+            { src: "/projects/empower/ui-options.webp", alt: "Choose your driver: Maria, Jordan and Rae with individual fares and a Fair Fare range" },
+            { src: "/projects/empower/ui-profile.webp", alt: "Driver profile screen in the redesigned rider app" },
+            { src: "/projects/empower/ui-complete.webp", alt: "Ride complete: a tip for Maria and a receipt showing Empower took $0" },
+            { src: "/projects/empower/ui-d-home.webp", alt: "Driver home with online toggle, today's earnings, rate and a new request" },
+            { src: "/projects/empower/ui-d-rate.webp", alt: "Rate card where the driver sets a base fare and sees the effect on requests" },
+            { src: "/projects/empower/ui-d-earnings.webp", alt: "Weekly earnings overview: you kept 100% of every fare" },
+            { src: "/projects/empower/hands-phone-1440.webp", alt: "A rider holding a phone showing the ride-complete screen" },
+            { src: "/projects/empower/london-billboard-1600.webp", alt: "London digital billboard: Keep 100% of Every Fare", full: true },
+            { src: "/projects/empower/platform-billboard-1600.webp", alt: "Transit platform billboard: A Ride Goes Both Ways" },
+            { src: "/projects/empower/campaign-man-1600.webp", alt: "Campaign portrait of a man waiting at a roadside at dusk with the Empower mark" },
+            { src: "/projects/empower/campaign-busstop-1600.webp", alt: "Campaign photo of a man at a bus stop looking at his phone with the Empower logo" },
           ],
         },
       },

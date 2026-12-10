@@ -200,9 +200,10 @@ export default async function ProjectCaseStudy({
             {cs.gallery.map((img) => (
               <div
                 key={img.src}
-                className={`relative aspect-[4/3] overflow-hidden rounded-sm bg-cream ${
+                className={`relative overflow-hidden rounded-sm bg-cream ${
                   img.full ? "sm:col-span-2" : ""
                 }`}
+                style={{ aspectRatio: img.aspect ?? "4 / 3" }}
               >
                 {img.type === "video" ? (
                   // preload="none": nothing downloads until someone presses play
@@ -220,7 +221,7 @@ export default async function ProjectCaseStudy({
                     src={img.src}
                     alt={img.alt}
                     fill
-                    sizes="(min-width: 640px) 50vw, 100vw"
+                    sizes={img.full ? "(min-width: 1440px) 1344px, 100vw" : "(min-width: 1440px) 672px, (min-width: 640px) 50vw, 100vw"}
                     className="object-contain"
                   />
                 )}
