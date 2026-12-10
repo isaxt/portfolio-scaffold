@@ -32,7 +32,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
               src={project.cardImage}
               alt=""
               fill
-              sizes="(min-width: 768px) 33vw, 100vw"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 ease-signature group-hover:scale-[1.04]"
             />
           ) : (
@@ -44,14 +44,14 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           )}
         </div>
 
-        <div className="mt-4">
-          <p className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
+        <div className="mt-3">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-60">
             {project.year} · {project.medium}
           </p>
-          <h3 className="mt-2 font-display text-[1.625rem] italic leading-tight text-ink transition-colors duration-400 group-hover:text-signal">
+          <h3 className="mt-1.5 font-display text-[1.375rem] italic leading-tight text-ink transition-colors duration-400 group-hover:text-signal">
             {project.title}
           </h3>
-          <p className="mt-1.5 text-body text-ink-60">{project.hook}</p>
+          <p className="mt-1 text-[0.9375rem] leading-snug text-ink-60">{project.hook}</p>
         </div>
       </motion.article>
     </Link>

@@ -45,7 +45,7 @@ export default function Home() {
           eyebrowVariant="category"
           className="border-t border-line"
         >
-          <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {category.projects.map((project) => (
               <ProjectCard key={project.slug} project={toCard(project)} />
             ))}
