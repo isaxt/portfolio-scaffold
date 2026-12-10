@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * "Current interests": the low-poly portrait with six gadgets around it.
+ * "Current interests": the portrait with five objects around it.
  * Each gadget can be dragged anywhere inside the frame, and shows a short
  * caption tying it back to a project.
  *
@@ -25,11 +25,11 @@ type Gadget = {
 
 const GADGETS: Gadget[] = [
   {
-    id: "arduino",
-    src: "/photos/arduino.png",
-    alt: "Arduino",
-    interest: "Physical computing",
-    caption: "Ran the screen inside tender evidence and the touch sensors in my knitted textiles.",
+    id: "reading",
+    src: "/photos/reading.png",
+    alt: "Stack of books",
+    interest: "Reading",
+    caption: "Anything by Jasmine Sun right now.",
     angle: 0,
   },
   {
@@ -38,39 +38,31 @@ const GADGETS: Gadget[] = [
     alt: "iPod",
     interest: "Music",
     caption: "Currently on repeat: 6arelyhuman, asteria, kets4eki.",
-    angle: 60,
+    angle: 72,
   },
   {
-    id: "headset",
-    src: "/photos/meta_headset.png",
-    alt: "Meta Quest headset",
-    interest: "XR",
-    caption: "Where Dream.ee and Unsubtle live. Both were built for Quest 3.",
-    angle: 120,
+    id: "yarn",
+    src: "/photos/yarn.png",
+    alt: "Ball of yarn",
+    interest: "Knitting and textiles",
+    caption: "Knitting pieces for a new textile installation.",
+    angle: 144,
   },
   {
-    id: "mac",
-    src: "/photos/old_mac.png",
-    alt: "Old Macintosh",
-    interest: "The early web",
-    caption: "The hand-coded early web I keep going back to. See web archeology.",
-    angle: 180,
+    id: "writing",
+    src: "/photos/writing.png",
+    alt: "Folders",
+    interest: "Research and writing",
+    caption: "Papers on AI, media and the politics of interfaces. They're on the Research/Writing page.",
+    angle: 216,
   },
   {
-    id: "projector",
-    src: "/photos/projector.png",
-    alt: "Projector",
-    interest: "Projection and light",
-    caption: "Threw light onto fabric for bits and pieces and the grounding of touch.",
-    angle: 240,
-  },
-  {
-    id: "gameboy",
-    src: "/photos/game_boy.png",
-    alt: "Game Boy",
-    interest: "Pixels and small screens",
-    caption: "Also the little icon in your browser tab.",
-    angle: 300,
+    id: "computer",
+    src: "/photos/computer.png",
+    alt: "Computer",
+    interest: "Frontend",
+    caption: "Building this site, one component at a time.",
+    angle: 288,
   },
 ];
 
