@@ -1,9 +1,9 @@
 import { Section } from "@/components/layout/Section";
 import { WorkViews } from "@/components/ui/WorkViews";
-import { projectCategories, toCard } from "@/lib/data/projects";
+import { workCategories, toCard } from "@/lib/data/projects";
 
 export default function Projects() {
-  const categories = projectCategories.map((c) => ({
+  const categories = workCategories.map((c) => ({
     name: c.name,
     projects: c.projects.map(toCard),
   }));

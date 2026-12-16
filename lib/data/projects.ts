@@ -43,6 +43,8 @@ export type Project = {
 
 export type ProjectCategory = {
   name: string;
+  /** Which page lists this category. Defaults to "work". */
+  home?: "work" | "play";
   projects: Project[];
 };
 
@@ -1295,6 +1297,7 @@ export const projectCategories: ProjectCategory[] = [
   },
   {
     name: "Installations & Interactive Media",
+    home: "play",
     projects: [
       {
         slug: "textile-touch",
@@ -1753,3 +1756,15 @@ export const toCard = ({ slug, title, year, medium, hook, cardImage }: Project):
 });
 
 export const projects: Project[] = projectCategories.flatMap((c) => c.projects);
+
+/** Categories shown on the home page and /projects. */
+export const workCategories = projectCategories.filter((c) => (c.home ?? "work") === "work");
+
+/** Projects shown at the top of /play (installations and interactive media). */
+export const playProjects: Project[] = projectCategories
+  .filter((c) => c.home === "play")
+  .flatMap((c) => c.projects);
+
+/** Where a case study's "back" link should go. */
+export const homeOf = (slug: string): "work" | "play" =>
+  projectCategories.find((c) => c.projects.some((p) => p.slug === slug))?.home ?? "work";

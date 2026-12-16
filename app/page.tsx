@@ -4,7 +4,7 @@ import { PortraitOrbit } from "@/components/hero/PortraitOrbit";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { FunThings } from "@/components/ui/FunThings";
-import { projectCategories, toCard } from "@/lib/data/projects";
+import { workCategories, toCard } from "@/lib/data/projects";
 
 export default function Home() {
   return (
@@ -35,7 +35,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {projectCategories.map((category, i) => (
+      {workCategories.map((category, i) => (
         <Section
           key={category.name}
           id={i === 0 ? "work" : undefined}

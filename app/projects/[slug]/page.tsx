@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Section } from "@/components/layout/Section";
 import { Container } from "@/components/layout/Container";
 import { Tag } from "@/components/ui/Tag";
-import { projects } from "@/lib/data/projects";
+import { projects, homeOf } from "@/lib/data/projects";
 
 // Every video in /public/projects has a frame grab next to it named
 // <video>-poster.jpg. Add one when you add a video, e.g.:
@@ -231,13 +231,13 @@ export default async function ProjectCaseStudy({
         </Section>
       )}
 
-      {/* Back to work */}
+      {/* Back to the page that lists this project */}
       <Container className="border-t border-line py-12">
         <Link
-          href="/projects"
+          href={homeOf(project.slug) === "play" ? "/play" : "/projects"}
           className="font-mono text-label uppercase tracking-[0.1em] text-ink-60 hover:text-ink"
         >
-          ← All work
+          {homeOf(project.slug) === "play" ? "← Back to play" : "← All work"}
         </Link>
       </Container>
     </article>

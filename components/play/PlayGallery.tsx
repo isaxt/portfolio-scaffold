@@ -5,14 +5,22 @@ import Image from "next/image";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import clsx from "clsx";
 import { Container } from "@/components/layout/Container";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { PLAY_KINDS, type PlayKind, type PlayPiece } from "@/lib/data/play";
+import type { ProjectCardData } from "@/lib/data/projects";
 
 export type SizedImage = { src: string; width: number; height: number };
 export type SizedPiece = Omit<PlayPiece, "images"> & { images: SizedImage[] };
 
 const caption = (title: string, year?: string) => (year ? `${title} - ${year}` : title);
 
-export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
+export function PlayGallery({
+  pieces: all,
+  installations = [],
+}: {
+  pieces: SizedPiece[];
+  installations?: ProjectCardData[];
+}) {
   const [filter, setFilter] = useState<PlayKind | "All">("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -40,18 +48,38 @@ export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
   const active = activeIndex !== null ? flat[activeIndex] : undefined;
 
   return (
-    <div className="pt-40">
-      <Container className="border-b border-line pb-16">
-        <p className="label-caps mb-4">Play</p>
+    <div className="pt-32">
+      <Container className="pb-12">
         <h1 className="font-display text-display-lg italic text-signal">Playground</h1>
         <p className="mt-3 max-w-prose text-body-lg text-ink-60">
-          Drawings, prints, mixed media, sketchbook pages and the experiments
-          that don&rsquo;t fit in a case study.
+          Installations, interactive pieces, drawings, prints and the
+          experiments that don&rsquo;t fit anywhere else.
         </p>
+      </Container>
 
+      {installations.length > 0 && (
+        <section className="border-t border-line py-section">
+          <Container>
+            <h2 className="mb-6 font-display text-display-sm italic text-signal">
+              Installations &amp; interactive media
+            </h2>
+            <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {installations.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section className="border-t border-line pt-section">
+      <Container>
+        <h2 className="font-display text-display-sm italic text-signal">
+          Drawings, prints and mixed media
+        </h2>
         {kinds.length > 1 && (
           <LayoutGroup>
-            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter work">
+            <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter work">
               {(["All", ...kinds] as const).map((k) => (
                 <button
                   key={k}
@@ -77,7 +105,7 @@ export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
         )}
       </Container>
 
-      <Container className="py-20">
+      <Container className="pb-section pt-8">
         <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           {pieces.map((piece) => {
             const flatStart = flat.findIndex((f) => f.src === piece.images[0]?.src);
@@ -125,6 +153,7 @@ export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
           })}
         </div>
       </Container>
+      </section>
 
       <AnimatePresence>
         {active && (
