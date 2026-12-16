@@ -29,7 +29,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Isabella Tedesco · Frontend Designer & HCI Researcher",
+  title: "Isabella Tedesco - Frontend Designer & HCI Researcher",
   description:
     "Frontend designer and HCI researcher working across product design, design systems, and AI/ML interfaces.",
 };

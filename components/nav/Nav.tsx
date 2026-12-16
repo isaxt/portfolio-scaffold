@@ -8,10 +8,10 @@ import clsx from "clsx";
 import { Command } from "lucide-react";
 import { CommandPalette } from "./CommandPalette";
 
-const LINKS = [
+const LINKS: { href: string; label: string; short?: string }[] = [
   { href: "/projects", label: "Work" },
   { href: "/play", label: "Play" },
-  { href: "/research", label: "Research/Writing" },
+  { href: "/research", label: "Research/Writing", short: "Research" },
   { href: "/about", label: "About" },
 ];
 
@@ -25,15 +25,16 @@ export function Nav() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-        className="fixed left-1/2 top-6 z-50 -translate-x-1/2"
+        className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:top-6"
         aria-label="Primary"
       >
-        <div className="flex items-center gap-1 rounded-full border border-line bg-paper/80 px-2 py-2 shadow-[0_1px_0_rgba(20,24,27,0.04)] backdrop-blur">
+        <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-full border border-line bg-paper/80 px-1.5 py-1.5 sm:gap-1 sm:px-2 sm:py-2 shadow-[0_1px_0_rgba(20,24,27,0.04)] backdrop-blur">
           <Link
             href="/"
-            className="px-3 font-display italic text-body-lg text-signal hover:text-signal-dark"
+            className="whitespace-nowrap px-2 font-display italic text-body-lg text-signal hover:text-signal-dark sm:px-3"
           >
-            Isabella Tedesco
+            <span className="sm:hidden">Isa</span>
+            <span className="hidden sm:inline">Isabella Tedesco</span>
           </Link>
           <span className="h-4 w-px bg-line" />
           {LINKS.map((link) => {
@@ -43,7 +44,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  "relative rounded-full px-3 py-1.5 font-mono text-label uppercase tracking-[0.12em] transition-colors duration-400",
+                  "relative whitespace-nowrap rounded-full px-2 py-1.5 font-mono text-label uppercase tracking-[0.08em] transition-colors duration-400 sm:px-3 sm:tracking-[0.12em]",
                   active ? "text-ink" : "text-ink-60 hover:text-ink"
                 )}
               >
@@ -54,14 +55,21 @@ export function Nav() {
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   />
                 )}
-                <span className="relative">{link.label}</span>
+                {link.short ? (
+                  <>
+                    <span className="relative sm:hidden">{link.short}</span>
+                    <span className="relative hidden sm:inline">{link.label}</span>
+                  </>
+                ) : (
+                  <span className="relative">{link.label}</span>
+                )}
               </Link>
             );
           })}
-          <span className="h-4 w-px bg-line" />
+          <span className="hidden h-4 w-px bg-line sm:block" />
           <button
             onClick={() => setPaletteOpen(true)}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-ink-60 hover:text-ink"
+            className="hidden items-center sm:flex gap-1.5 rounded-full px-3 py-1.5 text-ink-60 hover:text-ink"
             aria-label="Open command palette"
           >
             <Command size={13} strokeWidth={1.75} />

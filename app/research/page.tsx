@@ -41,11 +41,11 @@ export default function Research() {
                 >
                   <div>
                     <p className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
-                      {paper.date} · {paper.course}
+                      {paper.date} - {paper.course}
                     </p>
-                    <h2 className="mt-3 max-w-3xl font-display text-display-sm italic text-ink transition-colors duration-400 group-hover:text-signal">
+                    <h3 className="mt-3 max-w-3xl font-display text-display-sm italic text-ink transition-colors duration-400 group-hover:text-signal">
                       {paper.title}
-                    </h2>
+                    </h3>
                   </div>
                   <span
                     aria-hidden
@@ -104,7 +104,7 @@ export default function Research() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {INTERESTS.map((item) => (
             <div key={item.title}>
-              <h2 className="font-display text-display-sm">{item.title}</h2>
+              <h3 className="font-display text-display-sm">{item.title}</h3>
               <p className="mt-3 text-body text-ink-60">{item.body}</p>
             </div>
           ))}

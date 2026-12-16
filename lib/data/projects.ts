@@ -33,7 +33,7 @@ export type Project = {
   title: string;
   category: string;
   role: string; // subtitle shown on the case-study header
-  year: string; // shown on the card as "Year · Medium"
+  year: string; // shown on the card as "Year - Medium"
   medium: string; // e.g. "Web", "Installation", "Print"
   hook: string; // one line shown under the card image
   tags: string[];
@@ -923,7 +923,7 @@ export const projectCategories: ProjectCategory[] = [
         category: "Web Design & Interfaces",
         role: "Dynamic Web — Environmental Documentation",
         year: "2025",
-        medium: "Web · React",
+        medium: "Web + React",
         hook: "New York skies sorted by time of day, in a small React site.",
         tags: ["Dynamic Web", "Documentation"],
         cardImage: "/projects/overcast/overcast.jpg",

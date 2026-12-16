@@ -34,7 +34,7 @@ function ExperienceList({ title, items }: { title: string; items: Experience[] }
   if (items.length === 0) return null;
   return (
     <div>
-      <h2 className="label-caps mb-4">{title}</h2>
+      <h3 className="label-caps mb-4">{title}</h3>
       <ul className="border-t border-line">
         {items.map((item) => (
           <li
@@ -43,10 +43,10 @@ function ExperienceList({ title, items }: { title: string; items: Experience[] }
           >
             <p className="text-body">
               <span className="text-ink">{item.org}</span>
-              <span className="text-ink-60"> · {item.role}</span>
+              <span className="text-ink-60"> - {item.role}</span>
             </p>
             <p className="font-mono text-label uppercase tracking-[0.1em] text-ink-60">
-              {item.when} · {item.type}
+              {item.when} - {item.type}
             </p>
           </li>
         ))}

@@ -42,7 +42,7 @@ export function Footer() {
         </ul>
 
         <p className="mt-12 font-mono text-caption text-ink-60">
-          Designed &amp; coded by Isa · Last updated {updated}
+          Designed &amp; coded by Isa - Last updated {updated}
         </p>
       </Container>
     </footer>

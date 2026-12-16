@@ -195,7 +195,7 @@ export default async function ProjectCaseStudy({
 
       {/* Gallery */}
       {cs.gallery && cs.gallery.length > 0 && (
-        <Section eyebrow="Process & Design" className="border-t border-line">
+        <Section eyebrow="Process and design" className="border-t border-line">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {cs.gallery.map((img) => (
               <div

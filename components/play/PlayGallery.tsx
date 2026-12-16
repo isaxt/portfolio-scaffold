@@ -10,7 +10,7 @@ import { PLAY_KINDS, type PlayKind, type PlayPiece } from "@/lib/data/play";
 export type SizedImage = { src: string; width: number; height: number };
 export type SizedPiece = Omit<PlayPiece, "images"> & { images: SizedImage[] };
 
-const caption = (title: string, year?: string) => (year ? `${title} · ${year}` : title);
+const caption = (title: string, year?: string) => (year ? `${title} - ${year}` : title);
 
 export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
   const [filter, setFilter] = useState<PlayKind | "All">("All");
@@ -117,7 +117,7 @@ export function PlayGallery({ pieces: all }: { pieces: SizedPiece[] }) {
                   <span className="text-ink-60">{piece.title}</span>
                   <span className="shrink-0 text-ink-40">
                     {piece.kind}
-                    {piece.year ? ` · ${piece.year}` : ""}
+                    {piece.year ? ` - ${piece.year}` : ""}
                   </span>
                 </figcaption>
               </figure>

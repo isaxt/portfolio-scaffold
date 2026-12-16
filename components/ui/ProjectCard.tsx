@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import type { ProjectCardData } from "@/lib/data/projects";
 
 /**
- * Image well with a gentle hover zoom, and the project's title, one-line hook
- * and "Year · Medium" always visible underneath, so the card reads the same on
+ * Image well with a gentle hover zoom (the only hover motion, so the grid
+ * stays calm), and the project's title, one-line hook
+ * and "Year - Medium" always visible underneath, so the card reads the same on
  * touch screens as it does with a mouse.
  *
  * Takes only the fields it shows (see toCard in projects.ts). Passing the
@@ -22,10 +22,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
       data-cursor-label="View"
       className="group block"
     >
-      <motion.article
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <article>
         <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-cream">
           {project.cardImage ? (
             <Image
@@ -46,14 +43,14 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
 
         <div className="mt-3">
           <p className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-60">
-            {project.year} · {project.medium}
+            {project.year} - {project.medium}
           </p>
           <h3 className="mt-1.5 font-display text-[1.375rem] italic leading-tight text-ink transition-colors duration-400 group-hover:text-signal">
             {project.title}
           </h3>
           <p className="mt-1 text-[0.9375rem] leading-snug text-ink-60">{project.hook}</p>
         </div>
-      </motion.article>
+      </article>
     </Link>
   );
 }
